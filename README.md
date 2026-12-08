@@ -8,7 +8,7 @@ Start a local MongoDB instance or use an Atlas cluster. From the repository root
 
 ```powershell
 cd backend
-npm install
+npm ci
 Copy-Item .env.example .env
 ```
 
@@ -20,6 +20,35 @@ npm start
 ```
 
 You can also start the API with `node server.js` from `backend`. The seed script adds three hubs, including one closed hub. Register a separate account for agent testing, change its `role` to `agent` in MongoDB's `Customer` collection, and sign in again to receive a JWT with the new role.
+
+## Start the React frontend
+
+Open a second PowerShell terminal at the repository root:
+
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env
+npm run dev
+```
+
+Open the URL printed by Vite. If you changed the API port, update `VITE_API_URL` in `frontend/.env` to match, including the `/api/v1` path. Use **Create an account** to register as a customer, then book an express or standard parcel and view its status in **My parcels**.
+
+### Account roles
+
+| Role | Access |
+| --- | --- |
+| Customer | Sign up, book parcels, view parcel history, and cancel own booked parcels. |
+| Delivery Agent | Sign in with an account assigned the `agent` role in MongoDB. Search active parcels, advance delivery one step at a time, and open or close hubs. |
+| Admin | Sign in with an account assigned the `admin` role in MongoDB. View parcel counts by status, account counts by role, and hub availability. |
+
+## Frontend production bundle
+
+Measured with `npm run build` in `frontend` using Vite 7.3.8.
+
+| Agent Panel loading | Main JavaScript | Main JavaScript (gzip) |
+| --- | ---: | ---: |
+| Eager (static import) | 278.88 kB | 87.74 kB |
 
 ## Richardson Maturity Model
 

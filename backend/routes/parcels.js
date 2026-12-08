@@ -39,6 +39,16 @@ router.get('/my', authGuard, authorize('customer'), async (req, res) => {
   res.json({ success: true, parcels });
 });
 
+router.get('/queue', authGuard, authorize('agent'), async (req, res) => {
+  const parcels = await Parcel.find({ status: { $in: FLOW.slice(0, -1) } })
+    .select('trackingId originHubId destinationCity weightKg serviceType status')
+    .sort({ createdAt: -1, _id: -1 })
+    .limit(50)
+    .populate('originHubId', 'name city')
+    .lean();
+  res.json({ success: true, parcels });
+});
+
 function findParcel(id) {
   return mongoose.isObjectIdOrHexString(id)
     ? Parcel.findOne({ $or: [{ _id: id }, { trackingId: id }] })

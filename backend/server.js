@@ -16,6 +16,7 @@ app.use(cors({ exposedHeaders: ['X-Cache'] }));
 app.use('/api/v1/auth', require('./routes/auth'));
 app.use('/api/v1/hubs', require('./routes/hubs'));
 app.use('/api/v1/parcels', require('./routes/parcels'));
+app.use('/api/v1/admin', require('./routes/admin'));
 app.use(notFound);
 app.use(errorHandler);
 
