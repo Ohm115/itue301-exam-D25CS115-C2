@@ -49,6 +49,11 @@ Measured with `npm run build` in `frontend` using Vite 7.3.8.
 | Agent Panel loading | Main JavaScript | Main JavaScript (gzip) |
 | --- | ---: | ---: |
 | Eager (static import) | 278.88 kB | 87.74 kB |
+| Lazy (React.lazy + Suspense) | 276.75 kB | 87.60 kB |
+
+The lazy build emits `AgentPanel-B39dgngO.js` separately (3.55 kB, 1.44 kB gzipped). The production browser preview loaded only the main JavaScript bundle at sign-in and requested the Agent Panel chunk when the agent entered `/agent`.
+
+To reproduce in Chrome, run `npm run build` and then `npm run preview` in `frontend`. Open the preview while signed out, choose **Slow 3G** and **Disable cache** in DevTools **Network**, and reload. Filter the network log to **JS**, then sign in as an agent and look for the separate `AgentPanel-*.js` request.
 
 ## Richardson Maturity Model
 
